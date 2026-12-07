@@ -1,0 +1,41 @@
+name: Bug report
+description: Something in this repository's code doesn't work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Wallet or account problem? Use [support.perawallet.app](https://support.perawallet.app) instead.
+        Security issue? Follow the [security policy](https://github.com/perawallet/.github/blob/main/SECURITY.md) and don't open an issue.
+        **Never paste a recovery phrase or private key here.**
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: A minimal code sample or repository helps the most.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: App version, extension version or npm package version.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Device and OS, or browser, plus the network (MainNet, TestNet).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      render: shell

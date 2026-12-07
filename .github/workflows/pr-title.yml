@@ -1,0 +1,21 @@
+name: PR Title
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  check:
+    name: PR Title
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check the title follows the commit convention
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          re='^(feat|fix|chore|docs|refactor|test|perf|ci|build|style|revert)(\(.+\))?!?: .+'
+          if [[ ! "$TITLE" =~ $re ]]; then
+            echo "::error::PR title must look like 'fix(scope): short description'; the scope is optional. Got: $TITLE"
+            exit 1
+          fi

@@ -1,0 +1,27 @@
+name: PR Checks
+
+# For every repo, public or private.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pr-title:
+    uses: perawallet/.github/.github/workflows/pr-title.yml@main
+  secret-scan:
+    if: github.event.action != 'edited'
+    uses: perawallet/.github/.github/workflows/secret-scan.yml@main
+  actionlint:
+    if: github.event.action != 'edited'
+    uses: perawallet/.github/.github/workflows/actionlint.yml@main
+  # pnpm repos only; delete otherwise.
+  pnpm-audit:
+    if: github.event.action != 'edited'
+    uses: perawallet/.github/.github/workflows/pnpm-audit.yml@main

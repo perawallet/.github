@@ -1,0 +1,6 @@
+{
+  "name": "Pera housekeeping",
+  "description": "Label PRs by changed paths and close stale issues and PRs.",
+  "iconName": "octicon tag",
+  "categories": ["Automation"]
+}
