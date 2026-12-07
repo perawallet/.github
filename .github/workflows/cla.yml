@@ -1,0 +1,24 @@
+name: CLA
+
+# The caller must run on pull_request types [opened, edited, synchronize, reopened] so ticking the box re-runs the check.
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  check:
+    name: CLA
+    runs-on: ubuntu-24.04
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association)
+    steps:
+      - name: Check the CLA box in the PR description is ticked
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if ! grep -qiE '^[[:space:]]*[-*] \[x\] I agree with Pera.s \[Contributor License Agreement\]' <<<"$BODY"; then
+            echo "::error::Please tick the Contributor License Agreement box in the PR description. See https://github.com/perawallet/.github/blob/main/CLA.md"
+            exit 1
+          fi

@@ -1,0 +1,6 @@
+{
+  "name": "Pera Node CI",
+  "description": "Lint, typecheck, test and build for a pnpm repository.",
+  "iconName": "octicon package",
+  "categories": ["JavaScript", "TypeScript"]
+}

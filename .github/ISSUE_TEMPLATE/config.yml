@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Wallet or account help
+    url: https://support.perawallet.app
+    about: Missing funds, recovery, Ledger or app problems. Please don't post these as public issues.
+  - name: Report a security vulnerability
+    url: https://github.com/perawallet/.github/blob/main/SECURITY.md
+    about: Please report security issues privately, not as an issue.
+  - name: Developer docs
+    url: https://docs.perawallet.app
+    about: Guides and references for integrating Pera into a dApp.

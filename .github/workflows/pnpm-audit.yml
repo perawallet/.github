@@ -1,0 +1,29 @@
+name: pnpm Audit
+
+# Fails on a moderate or higher advisory in runtime dependencies. Works on private repos, where
+# dependency review is not available.
+on:
+  workflow_call:
+    inputs:
+      audit-level:
+        type: string
+        default: moderate
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: pnpm Audit
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pnpm
+        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+      - name: pnpm audit (runtime)
+        env:
+          AUDIT_LEVEL: ${{ inputs.audit-level }}
+        run: pnpm audit --prod --audit-level="$AUDIT_LEVEL"

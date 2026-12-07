@@ -1,0 +1,36 @@
+name: Public Repo Checks
+
+# Public repos only, on top of PR Checks. The repo's PR template needs the CLA checkbox from the org default,
+# and CodeQL and dependency review need code scanning, which is free on public repos.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [$default-branch]
+  schedule:
+    - cron: "0 8 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cla:
+    if: github.event_name == 'pull_request'
+    uses: perawallet/.github/.github/workflows/cla.yml@main
+  dependency-review:
+    if: github.event_name == 'pull_request' && github.event.action != 'edited'
+    uses: perawallet/.github/.github/workflows/dependency-review.yml@main
+  codeql:
+    if: github.event.action != 'edited'
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    uses: perawallet/.github/.github/workflows/codeql.yml@main
+  sbom:
+    if: github.event_name != 'pull_request'
+    uses: perawallet/.github/.github/workflows/sbom.yml@main
