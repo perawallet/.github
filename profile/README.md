@@ -20,5 +20,8 @@ Start with the [Pera Connect docs](https://docs.perawallet.app/references/pera-c
 ### Need help with your wallet?
 Head to [support.perawallet.app](https://support.perawallet.app). Please don't post wallet or account problems as GitHub issues, and **never share your recovery phrase with anyone**, including people claiming to be Pera.
 
+### Want to contribute?
+We don't accept pull requests from outside the Pera team. Found a bug or have an idea? Open an issue in the relevant repo. See [CONTRIBUTING.md](https://github.com/perawallet/.github/blob/main/CONTRIBUTING.md).
+
 ### Found a security issue?
 Email **security@perawallet.app** and see our [security policy](https://github.com/perawallet/.github/blob/main/SECURITY.md).
