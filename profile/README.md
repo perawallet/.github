@@ -2,7 +2,7 @@
 
 The open source, self-custody wallet for Algorand, on iOS, Android and in your browser.
 
-[Website](https://perawallet.app) · [Docs](https://docs.perawallet.app) · [Support](https://support.perawallet.app) · [Blog](https://blog.perawallet.app) · [X](https://x.com/PeraAlgoWallet) · [Discord](https://discord.gg/gR2UdkCTXQ)
+[Website](https://perawallet.app) · [Docs](https://docs.perawallet.app) · [Support](https://support.perawallet.app) · [Blog](https://blog.perawallet.app) · [X](https://x.com/getpera) · [Discord](https://discord.gg/gR2UdkCTXQ)
 
 ### Start here
 
