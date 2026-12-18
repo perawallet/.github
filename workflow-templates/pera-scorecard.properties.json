@@ -1,0 +1,6 @@
+{
+  "name": "Pera Scorecard",
+  "description": "Public repos only: OpenSSF Scorecard, published to the Security tab.",
+  "iconName": "octicon codescan",
+  "categories": ["Security"]
+}

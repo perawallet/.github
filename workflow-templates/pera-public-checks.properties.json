@@ -1,0 +1,6 @@
+{
+  "name": "Pera public repo checks",
+  "description": "Public repos only: CLA, dependency review, CodeQL and SBOM.",
+  "iconName": "octicon globe",
+  "categories": ["Security"]
+}

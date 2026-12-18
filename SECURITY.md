@@ -13,6 +13,8 @@ Email **security@perawallet.app** with:
 - steps to reproduce, or a proof of concept
 - any logs, screenshots or transaction IDs that help
 
+If the repository has a **Report a vulnerability** button under its Security tab, you can use that instead. Both routes are private.
+
 Never include your own or anyone else's seed phrase or private key in a report.
 
 ## What happens next

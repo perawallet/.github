@@ -1,0 +1,45 @@
+name: Actionlint
+
+# The actionlint binary is checked against its release checksum; bump the version and the hash together.
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    name: Actionlint
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install actionlint
+        env:
+          ACTIONLINT_VERSION: 1.7.12
+          ACTIONLINT_SHA256: 8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
+        run: |
+          set -euo pipefail
+          tarball="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o "$tarball" "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/${tarball}"
+          echo "${ACTIONLINT_SHA256}  ${tarball}" | sha256sum --check --strict
+          tar -xz -f "$tarball" actionlint
+      - name: Lint workflow files
+        run: |
+          "$RUNNER_TEMP/actionlint" -color
+      - name: Check third-party actions are pinned to a commit
+        run: |
+          set -euo pipefail
+          unpinned=$(grep -rnE '^\s*(- )?uses: ' .github/workflows | grep -vE 'uses: (\./|perawallet/|docker://)' | grep -vE '@[0-9a-f]{40}( |$)' || true)
+          if [ -n "$unpinned" ]; then
+            echo "::error::Pin these actions to a full commit SHA, with the version in a comment:"
+            echo "$unpinned"
+            exit 1
+          fi
+      - name: Lint shell scripts
+        run: |
+          set -euo pipefail
+          git ls-files -z '*.sh' | xargs -0 -r shellcheck --severity=error

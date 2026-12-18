@@ -1,0 +1,6 @@
+{
+  "name": "Pera PR checks",
+  "description": "For every repo: PR title, secret scan, workflow lint and pnpm audit.",
+  "iconName": "octicon shield-check",
+  "categories": ["Security"]
+}

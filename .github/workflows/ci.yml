@@ -1,0 +1,15 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  actionlint:
+    uses: ./.github/workflows/actionlint.yml
+  secret-scan:
+    uses: ./.github/workflows/secret-scan.yml
