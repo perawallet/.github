@@ -1,0 +1,26 @@
+# Requests a review from @perawallet/pera-dev on every pull request.
+#
+# This is meant to run on every repo in the org as a required workflow from an
+# organization ruleset (Settings > Rules > Rulesets > "Require workflows to pass
+# before merging"), pointing at this file on the default branch of
+# perawallet/.github. It doesn't check out or run any PR code, so
+# pull_request_target is safe here and also covers PRs from forks.
+name: Request pera-dev review
+
+on:
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request-review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Request review from pera-dev
+        env:
+          GH_TOKEN: ${{ secrets.PERA_DEV_REVIEW_TOKEN || github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: gh pr edit "$PR_URL" --add-reviewer perawallet/pera-dev
