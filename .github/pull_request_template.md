@@ -1,19 +1,21 @@
-# Pull Request Template
+## What and why
 
-## Description
-- Please provide a brief description of the changes made in this pull request.
+-
 
-## Related Issues
-- List any related issues or tickets that this pull request addresses.
-- For example, `Closes #123`
+## Ticket
+
+- Closes https://linear.app/algorandfoundation/issue/PER-
 
 ## Checklist
-- [ ] Have you tested your changes locally?
-- [ ] Have you reviewed the code for any potential issues?
-- [ ] Have you documented any necessary changes in the project's documentation?
-- [ ] Have you added any necessary tests for your changes?
-- [ ] Have you updated any relevant dependencies?
+
+- [ ] Tested locally (the repo's pre-push checks pass)
+- [ ] Tests added or updated for the changed behaviour
+- [ ] Docs updated where behaviour or setup changed
+- [ ] No new dependency, or it is justified under Notes
+- [ ] No secrets, tokens or personal data in code, logs or docs
+- [ ] No breaking change (public API, wire messages, endpoints), or it is called out under Notes
 - [ ] I agree with Pera's [Contributor License Agreement](https://github.com/perawallet/.github/blob/main/CLA.md)
 
-## Additional Notes
-- Add any additional notes or comments that may be helpful for reviewers.
+## Notes for reviewers
+
+-
