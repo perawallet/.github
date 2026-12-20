@@ -29,7 +29,7 @@ Repos call the shared workflows and actions at the `v1` tag. A non-breaking chan
 | Workflow | Trigger to call it from | Permissions the calling job needs |
 |---|---|---|
 | `secret-scan.yml` | `pull_request`, `push` | `contents: read` |
-| `pr-title.yml` | `pull_request` (include `edited`) | none |
+| `pr-title.yml` (conventional commit title, optionally prefixed `STAGING - ` or `PRODUCTION - `) | `pull_request` (include `edited`) | none |
 | `cla.yml` (public repos) | `pull_request` (include `edited`) | none |
 | `actionlint.yml` (also checks actions are SHA-pinned and shellchecks `*.sh`) | `pull_request` | `contents: read` |
 | `pnpm-audit.yml` (inputs: `audit-level`, `pnpm-version` default 11.13.0 whatever the repo's pnpm, `node-version`, `working-directory` default `.`) | `pull_request` | `contents: read` |
