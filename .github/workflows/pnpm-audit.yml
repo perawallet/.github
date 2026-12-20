@@ -1,13 +1,25 @@
 name: pnpm Audit
 
 # Fails on a moderate or higher advisory in runtime dependencies. Works on private repos, where
-# dependency review is not available.
+# dependency review is not available. The audit runs with a pinned pnpm, not the repo's own: older pnpm
+# versions call audit endpoints the npm registry retired. pnpm 11 reads pnpm 10, 11 and 12 lockfiles.
 on:
   workflow_call:
     inputs:
       audit-level:
         type: string
         default: moderate
+      pnpm-version:
+        type: string
+        default: 11.13.0
+      node-version:
+        description: Node that runs pnpm; pnpm 11 needs 22.13 or later
+        type: string
+        default: "24"
+      working-directory:
+        description: Folder that holds the pnpm lockfile
+        type: string
+        default: .
 
 permissions:
   contents: read
@@ -16,14 +28,22 @@ jobs:
   audit:
     name: pnpm Audit
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install pnpm
-        uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v5.0.0
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ inputs.node-version }}
       - name: pnpm audit (runtime)
         env:
           AUDIT_LEVEL: ${{ inputs.audit-level }}
-        run: pnpm audit --prod --audit-level="$AUDIT_LEVEL"
+          PNPM_VERSION: ${{ inputs.pnpm-version }}
+          # Keep the pinned pnpm even when packageManager names another version.
+          pnpm_config_pm_on_fail: ignore
+        run: npx --yes "pnpm@${PNPM_VERSION}" audit --prod --audit-level="$AUDIT_LEVEL"
