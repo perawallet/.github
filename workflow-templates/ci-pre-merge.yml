@@ -1,27 +1,32 @@
-name: CI
+name: CI Pre-merge
 
 on:
-  pull_request:
   push:
     branches: [$default-branch]
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-pre-merge-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
+  secret-scan:
+    permissions:
+      contents: read
+    uses: perawallet/.github/.github/workflows/secret-scan.yml@v1
+  # The repo's push-time checks, if any; delete otherwise.
   checks:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Setup Node and pnpm
-        uses: perawallet/.github/actions/setup-pnpm@main
+        uses: perawallet/.github/actions/setup-pnpm@v1
       - name: Lint
         run: pnpm lint
       - name: Typecheck
