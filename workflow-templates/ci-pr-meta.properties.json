@@ -1,0 +1,6 @@
+{
+  "name": "Pera CI PR meta",
+  "description": "Every repo: PR title check and the pr-meta-passed gate; CLA on public repos. Re-runs on PR edits without rerunning CI.",
+  "iconName": "octicon checklist",
+  "categories": ["Automation"]
+}

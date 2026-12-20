@@ -1,0 +1,6 @@
+{
+  "name": "Pera CI PR checks",
+  "description": "Every repo: secret scan, workflow lint, pnpm audit, the repo's own checks and the ci-passed gate; dependency review on public repos.",
+  "iconName": "octicon shield-check",
+  "categories": ["Security", "JavaScript", "TypeScript"]
+}

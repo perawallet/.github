@@ -14,8 +14,8 @@ jobs:
         env:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
-          re='^(feat|fix|chore|docs|refactor|test|perf|ci|build|style|revert)(\(.+\))?!?: .+'
+          re='^((STAGING|PRODUCTION) - )?(feat|fix|chore|docs|refactor|test|perf|ci|build|style|revert)(\(.+\))?!?: .+'
           if [[ ! "$TITLE" =~ $re ]]; then
-            echo "::error::PR title must look like 'fix(scope): short description'; the scope is optional. Got: $TITLE"
+            echo "::error::PR title must look like 'fix(scope): short description'; the scope is optional, and a 'STAGING - ' or 'PRODUCTION - ' prefix is allowed. Got: $TITLE"
             exit 1
           fi

@@ -1,0 +1,67 @@
+name: CI PR Checks
+
+# Every job of this workflow must be listed in ci-passed.needs, which the org ruleset requires. PR title and CLA
+# run in CI PR Meta so editing a PR does not rerun or cancel these checks.
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: ci-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    permissions:
+      contents: read
+    uses: perawallet/.github/.github/workflows/secret-scan.yml@v1
+  actionlint:
+    permissions:
+      contents: read
+    uses: perawallet/.github/.github/workflows/actionlint.yml@v1
+  # pnpm repos only; delete otherwise.
+  pnpm-audit:
+    permissions:
+      contents: read
+    uses: perawallet/.github/.github/workflows/pnpm-audit.yml@v1
+  # Public repos only: private repos have no GitHub Advanced Security for dependency review.
+  dependency-review:
+    permissions:
+      contents: read
+    uses: perawallet/.github/.github/workflows/dependency-review.yml@v1
+  # The repo's own checks; replace with what the repo runs.
+  checks:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node and pnpm
+        uses: perawallet/.github/actions/setup-pnpm@v1
+      - name: Lint
+        run: pnpm lint
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Test
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+
+  ci-passed:
+    name: ci-passed
+    if: always()
+    needs: [secret-scan, actionlint, pnpm-audit, dependency-review, checks]
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - name: Fail if a required job failed or was cancelled
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) echo "::error::a required job ended with $r"; exit 1 ;; esac
+          done

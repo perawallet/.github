@@ -1,0 +1,6 @@
+{
+  "name": "Pera CI pre-merge",
+  "description": "Secret scan and the repo's checks on every push to the default branch.",
+  "iconName": "octicon package",
+  "categories": ["Security", "JavaScript", "TypeScript"]
+}
