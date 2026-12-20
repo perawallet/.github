@@ -8,7 +8,7 @@ Org-wide defaults for Pera repositories.
 |---|---|
 | `profile/README.md` | The organization's public profile page |
 | `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md` | Defaults for any repo without its own copy |
-| `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Default issue forms and PR template. A repo with its own `ISSUE_TEMPLATE` folder gets none of the defaults |
+| `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | Default issue forms and the one PR template every repo uses; repos keep no PR template of their own. A repo with its own `ISSUE_TEMPLATE` folder gets none of the default issue forms |
 | `.github/workflows/` | Reusable workflows |
 | `actions/` | Composite actions |
 | `workflow-templates/` | Starter workflows shown under **Actions → New workflow** in every org repo |
