@@ -11,7 +11,7 @@ on:
         default: moderate
       pnpm-version:
         type: string
-        default: 11.13.0
+        default: 11.29.1
       node-version:
         description: Node that runs pnpm; pnpm 11 needs 22.13 or later
         type: string
