@@ -1,8 +1,8 @@
 ## Pera Wallet
 
-The open source, self-custody multichain wallet, on iOS, Android and in your browser.
+**Self-custody for every chain, built for the post-quantum era.**
 
-**Algorand and EVM today. Post-quantum security next.**
+Open source and multichain, with Algorand and EVM today, on iOS, Android and in your browser.
 
 [Website](https://perawallet.app) · [Docs](https://docs.perawallet.app) · [Support](https://support.perawallet.app) · [Blog](https://blog.perawallet.app) · [X](https://x.com/getpera) · [Discord](https://discord.gg/gR2UdkCTXQ)
 
